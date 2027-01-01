@@ -136,6 +136,7 @@ const CREDITS = [
   ["Town, houses and furniture", "Cozy Town and Cozy Interior by Shubibubi", "https://shubibubi.itch.io/"],
   ["Townspeople, menu and fish", "Sprout Lands by Cup Nooble", "https://cupnooble.itch.io/"],
   ["Music", "Apple Cider by Zane Little Music", "https://opengameart.org/content/apple-cider"],
+  ["Footsteps", "Impact Sounds by Kenney", "https://kenney.nl/assets/impact-sounds"],
   ["Letters", "Pixelify Sans and Varela Round, Google Fonts", "https://fonts.google.com/"],
   ["", "Thank you for visiting!", ""],
 ];
