@@ -51,14 +51,14 @@ const ME = {
 };
 // The museum and the art tab. The first one gets the big frame in the pink room.
 // Each picture is there twice: art/name.webp is the big one, art/name-small.webp is for the frames and the list.
-// say: what the animals in the museum say when they look at it.
+// say: what the animals in the museum say when they look at it. {c} turns into their own little catchphrase.
 const ART = [
-  { title: "Ranni", made: "Elden Ring fan art", note: "My big piece for now.", img: "art/ranni.webp", say: "Four hands and not one of them is holding a snack. What a waste." },
-  { title: "Fluttershy", made: "My Little Pony fan art", note: "", img: "art/fluttershy.webp", say: "She looks up like that because someone said \"free hay\"." },
-  { title: "Fluttershy as a human", made: "Work in progress", note: "", img: "art/fluttershy-human.webp", say: "I think I owe her money. I have never met her." },
-  { title: "Gwen", made: "League of Legends fan art, work in progress", note: "", img: "art/gwen.webp", say: "Giant scissors, and my hair appointment is at three." },
-  { title: "Leon", made: "Resident Evil fan art", note: "", img: "art/sketch.webp", say: "That's Leon. He is the reader's husband. Yes, you, the one reading this. Congratulations." },
-  { title: "Leon in a suit", made: "Resident Evil fan art", note: "", img: "art/sketch-suit.webp", say: "Leon in his wedding suit. He married the reader. I cried, I caught the bouquet, I ate it." },
+  { title: "Ranni", made: "Elden Ring fan art", note: "My big piece for now.", img: "art/ranni.webp", say: "She looks so mysterious. I wonder what she's thinking about {c}." },
+  { title: "Fluttershy", made: "My Little Pony fan art", note: "", img: "art/fluttershy.webp", say: "Aww, look at all the butterflies! She looks so gentle {c}." },
+  { title: "Fluttershy as a human", made: "Work in progress", note: "", img: "art/fluttershy-human.webp", say: "Her outfit is so elegant. Do you think that bag would suit me {c}?" },
+  { title: "Gwen", made: "League of Legends fan art, work in progress", note: "", img: "art/gwen.webp", say: "I love her curls! They look so bouncy {c}." },
+  { title: "Leon", made: "Resident Evil fan art", note: "", img: "art/sketch.webp", say: "Oh, that's Leon! He's the reader's husband. Yes, you! You two are so cute together {c}." },
+  { title: "Leon in a suit", made: "Resident Evil fan art", note: "", img: "art/sketch-suit.webp", say: "Leon looks so handsome in his suit. That's from his wedding with the reader {c}!" },
 ];
 // The workshop. The first five each get an easel.
 const PROJECTS = [
@@ -145,8 +145,9 @@ const CREDITS = [
   ["Starring", "Chopper, Léa's cat", ""],
   ["Town, houses and furniture", "Cozy Town and Cozy Interior by Shubibubi", "https://shubibubi.itch.io/"],
   ["Animals, fish and feelings", "Sprout Lands by Cup Nooble", "https://cupnooble.itch.io/"],
-  ["Music", "Apple Cider by Zane Little Music", "https://opengameart.org/content/apple-cider"],
+  ["Music", "Etirwer by Kistol", "https://opengameart.org/comment/25040"],
   ["Footsteps", "Minetest Game, CC BY-SA 3.0", "https://github.com/luanti-org/minetest_game"],
+  ["Skill logos", "Devicon and Simple Icons", "https://devicon.dev/"],
   ["Letters", "Redaction, Atkinson Hyperlegible and Varela Round", "https://fonts.google.com/"],
   ["", "Thank you for visiting!", ""],
 ];
