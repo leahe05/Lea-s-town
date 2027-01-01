@@ -174,6 +174,16 @@ nav #nm{display:none!important}nav #menu{margin-left:auto}
 #cast{position:absolute;left:50%;bottom:14px;translate:-50% 0;image-rendering:pixelated;cursor:inherit}#cr{top:16px!important;bottom:auto!important;left:18px!important;right:auto!important;font-size:21px!important}
 @media(max-height:620px){#cast{display:none}}
 @media(min-height:621px){#home.on{padding-bottom:130px!important;box-sizing:border-box}}#hb button,#hb button:hover,#hb button:focus{padding-top:.1em!important;padding-bottom:.1em!important;font-size:clamp(22px,min(4.1dvh,2vw + 14px),40px)!important}
+.so{display:flex;gap:10px;align-items:center}.so a{display:grid;place-items:center;width:44px;height:44px;filter:drop-shadow(0 1px 5px #3a1f20)}.so i{width:28px;height:28px;background:#fffaf0;-webkit-mask:var(--i) center/100% 100% no-repeat;mask:var(--i) center/100% 100% no-repeat;image-rendering:pixelated}.so a:hover i,.so a:focus-visible i{background:var(--hi);translate:0 -2px}.so a:focus-visible{outline:2px solid var(--hi);outline-offset:-4px}
+#tabs .so{gap:0;margin-right:20px}#tabs .so i{width:22px;height:22px}#tabs .so a{width:38px}#tabs button{white-space:nowrap}
+@media(max-width:900px) and (min-width:701px){#lay.tb #tabs button{font-size:21px!important}#lay.tb #tabs #bk{font-size:17px!important;margin-right:6px}#tabs .so{margin-right:34px}#tabs .so a{width:32px}}
+@media(max-width:700px){#tabs .so{position:fixed;right:12px;bottom:6px;margin:0;z-index:3}}
+nav .so{order:-3;margin-right:auto;gap:2px;pointer-events:auto}nav .so a{width:42px;height:42px;filter:drop-shadow(0 0 2px #1e1818) drop-shadow(0 0 5px #1e1818c0)}nav .so i{width:26px;height:26px}.hm nav .so{display:none}
+@media(max-width:700px){nav .so{gap:0}nav .so a{width:38px}nav .so i{width:23px;height:23px}}
+nav #mu{order:1!important}nav #menu{margin-left:auto!important}nav .so{padding:0!important}
+#gr{display:flex;flex-wrap:wrap;gap:22px 20px;align-items:flex-start}#gr button{background:none;border:0;padding:0;text-align:left;font:inherit;color:inherit;cursor:inherit}#gr img{display:block;height:min(29dvh,270px);width:auto;max-width:100%;image-rendering:auto;transition:translate .15s}#gr button:hover img,#gr button:focus-visible img{translate:0 -4px}#gr span{display:block;margin-top:8px;font-weight:700}#gr button:hover span,#gr button:focus-visible span{color:var(--acc)}#gr small{display:block;font-size:14px;color:var(--mute)}
+#card .art img{image-rendering:auto;width:auto;max-width:100%;max-height:calc(100dvh - 190px);margin:0 auto}#card .art .row{flex-wrap:wrap}
+@media(max-width:700px){#gr{gap:20px 14px;align-items:flex-start}#gr button{width:calc(50% - 7px)}#gr img{width:100%;height:auto}#card .art img{max-height:58dvh}}
 </style></head><body class="hm">
 <canvas id="c" tabindex="0" aria-label="A small pixel town. Use the arrow keys to walk, or use the menu above to open each place."></canvas>
 <nav aria-label="Menu"><button class="box" id="nm"></button><button class="box" id="menu">Menu</button><button class="box" id="mu"><img src="img/note.png" alt=""></button></nav>
