@@ -27,12 +27,12 @@ const near0=(L,x,y)=>{let m=99;for(const[a,b,w]of L){const d=Math.hypot(x-a,y-b)
 rect(land,-1,-1,MW,MH);rect(rail,0,1,MW-1,2);rect(road,-1,14,MW,17);
 // pavements, the square in the middle, and the paths that lead up to the doors
 rect(stone,-1,12,MW,13);rect(stone,-1,18,MW,18);rect(stone,1,10,7,11);rect(stone,20,10,28,11);rect(stone,45,10,49,11);rect(stone,17,19,30,28);rect(stone,-1,27,MW,28);rect(stone,4,27,6,27);
-for(const[x,y]of[[18,20],[27,20],[18,24],[27,24]])rect(stone,x,y,x+2,y+1,1);
+for(const[x,y]of[[18,20],[28,20],[18,24],[28,24]])rect(stone,x,y,x+1,y+1,1);
 // the pond in the park
 for(let y=31;y<39;y++)for(let x=30;x<44;x++)if(Math.hypot((x+.5-37)/5.7,(y+.5-34.9)/3.2)<1||Math.hypot((x+.5-33.4)/2.9,(y+.5-36.2)/1.7)<1||Math.hypot((x+.5-40.4)/2.4,(y+.5-33.4)/1.8)<1)water.add(key(x,y));
 for(const k of water)land.delete(k);
 const ROADS=[],ln=P=>curve(P,(x,y,w)=>ROADS.push([x,y,w]));
-ln([[24.5,28.5,1.1],[24.4,31,1.1],[23.6,33.4,1.1],[24.6,36,1.1],[29,38.6,.9],[35,39.6,.8],[41,39,.8],[45.4,36.4,.8],[45.6,32.6,.8],[44.6,28.6,.8]]);ln([[23.6,33.4,1],[19,34.4,.9],[14,34.8,.9],[9,34,.9]]);
+ln([[24,28.5,1.1],[24,31,1.1],[23.6,33.4,1.1],[24.6,36,1.1],[29,38.6,.9],[35,39.6,.8],[41,39,.8],[45.4,36.4,.8],[45.6,32.6,.8],[44.6,28.6,.8]]);ln([[23.6,33.4,1],[19,34.4,.9],[14,34.8,.9],[9,34,.9]]);
 for(const k of land){if(stone.has(k)||road.has(k)||rail.has(k))continue;const[x,y]=k.split(',').map(Number);if(near0(ROADS,x+.5,y+.5)<0)dirt.add(k)}
 for(const k of land)if(!dirt.has(k))grass.add(k);for(const k of water)grass.add(k);
 // a square is drawn as four quarters, so that edges and corners always join
@@ -44,8 +44,8 @@ const ground=[];function bake(){const paved=new Set([...stone,...road,...dirt]);
  for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const k=key(x,y),v=r(),u=r();q.drawImage(IM.a,D[0]+(v*6|0)*T,D[1],T,T,x*T,y*T,T,T);if(v<.22&&grass.has(k)&&!water.has(k)&&!stone.has(k)&&!road.has(k)&&!rail.has(k))tufts.push([x,y,v,u])}
  const paving=k=>stone.has(k)||road.has(k);soft(q,'gr',new Set([...grass,...stone,...road]),paving);for(const k of stone){const[x,y]=k.split(',').map(Number);if(x>=0&&x<MW&&y<MH)auto(q,'sto',paved,x,y)}
  for(const[x,y,v,u]of tufts){const t=N['tuf'+(u*5|0)];q.drawImage(IM.a,...t,x*T+2+(u*31%9|0),y*T+3+(v*40|0)%8,t[2],t[3])}soft(q,'wa'+f,water,k=>!water.has(k)&&!grass.has(k));
- for(let x=0;x<MW;x+=2){put('rail',x,1);put('road',x,14)}put('zebra',24,14);
- put('chalk4',20.4,26);put('chalk1',28.2,26.2);
+ for(let x=0;x<MW;x+=2){put('rail',x,1);put('road',x,14)}{const[a,b]=N.road;for(const x of[22,25])for(const d of[0,8])q.drawImage(IM.a,a,b,8,64,x*T+d,14*T,8,64)}put('zebra',23,14);
+ put('chalk4',18.5,26.8);put('chalk1',28.5,26.8);
  ground.push(c)}}
 
 /* ---------- things that stand on the ground ---------- */
@@ -79,10 +79,9 @@ function town(){S=[];DOORS.length=SPOTS.length=0;
  const sh=thing('shelter',7*T+8,11*T+2,0);thing('busstop',10*T+12,12*T-3,0);spot('Read the map',sh,townMap);
  for(const x of[2.5,16.8,31.4,40.6,52])foot('lamp',x,14-.1,0);for(const x of[2.5,9.5,15.6,32.5,39.5,47.5])foot('lamp',x,19,0);
  spot('Mailbox: contact me',thing('mail',9*T+6,25*T-2,10),mail,1);
- // the square: a fountain that runs, four flower beds with a tree each, benches and lamps
- const f=thing('fou0',23*T,22*T-4,20);f.anim=['fou',4,7];
- [[18,20,'tall_p'],[27,20,'tall_g'],[18,24,'tall_g'],[27,24,'tall_p']].forEach(([x,y,n],i)=>{tree(n,x+1.5,y+1.5);const a=i%3?'flo5':'flo1';for(const[dx,dy]of[[.5,.8],[2.5,.8],[.5,1.7],[2.4,1.75]])foot(i%2?'flo4':a,x+dx,y+dy,0)});
- thing('benchw',20*T+10,24*T+6,0);thing('benchw',25*T+12,24*T+6,0);thing('benchw',20*T+10,20*T,0);thing('benchw',25*T+12,20*T,0);foot('lamp',21.4,27.4,0);foot('lamp',27.6,19.8,0);foot('lamp',21.4,19.8,0);foot('lamp',27.6,27.4,0);
+ // the square: the fountain is right in the middle. Each side has the same flower beds, benches and lamps, and only the beds are grass
+ const f=thing('fou0',24*T-24,22*T-8,20);f.anim=['fou',4,7];
+ for(const m of[-1,1])for(const y of[20,24]){const X=24+m*5;tree('tall_p',X,y+1.55);for(const[n,dx,dy]of[['flo1',-1,.75],['flo4',1,.75],['flo4',-1,1.9],['flo1',1,1.9]])foot(n,X+m*dx,y+dy,0);foot('benchw',24+m*2.45,y+1.5,0);foot('lamp',24+m*2.45,y===20?19.85:27.3,0)}
  // front gardens and yards
  fence(1,28+1,8,33,5);[['flo1',30.6],['flo4',31.6],['flo5',32.5]].forEach(([n,y])=>{for(let x=2.6;x<7.6;x+=.9)if(Math.abs(x-5.3)>.6)foot(n,x,y,0)});foot('gnome0',2.6,31.2,0);foot('gnome4',7.1,32.6,0);
  for(const[n,x,y]of[['bush_g',1.3,26.6],['bush_p',9,25],['tree_g',9.3,22.4],['tree_d',1.2,21.6],['tree_p',15.9,22.2],['tree_d',12.4,21.4],['tree_g',5.4,20.9],['tree_d',31.2,21.6],['bush_p',30.9,26.7],['tree_g',42,22.2],['bush_g',42,26.7],['tree_d',49.8,22.4],['bush_g',49.8,26.7],['tree_p',40.4,20.6],['tall_d',47.6,20.4],['tree_g',36.6,20.2]])tree(n,x,y);
@@ -210,7 +209,7 @@ function herdStep(){for(const a of herd){const v=a.k==='robin'?.3:.6;if(a.w--<0)
  if(a.dx||a.dy){const nx=a.x+a.dx*v*k,ny=a.y+a.dy*v*k,tx=Math.floor((nx+a.f*6)/T),ty=Math.floor((ny-2)/T);if(open(tx,ty)&&!WALK.has(key(tx,ty))){a.x=nx;a.y=ny}else{a.dx=a.dy=0;a.w=20}}}}
 const PLACES=[],TAG={label:'Mailbox: contact me',lx:10*T+6,ly:24*T-12,box:[9*T+6,25*T-4,32,60]};
 function townsfolk(){PLACES.length=0;const P=(x,y,d,act,bub,say)=>{if(open(x,y))PLACES.push({x,y,d,act,bub,say})};
- P(23,24,[0,-1],'look',['shell','star'],'I threw a coin in. I wished for another coin.');P(26,22,[-1,0],'look',['heart','dots'],'I could watch this fountain all day.');P(26,12,[0,-1],'look',['star','hey'],'New art is coming to the museum soon. I am waiting right here.');P(12,12,[0,-1],'look',['donut','food'],'The bakery has a guestbook. I wrote something nice. And ate a donut.');P(34,12,[0,-1],'look',['star','laugh'],'They only show the credits. I stay until the end every time.');P(11,13,[-1,0],'look',['dots','zzz'],'The bus is late. The bus is always late.');P(21,27,[0,-1],'chat',['laugh','hey'],'I am waiting for a friend.');P(28,27,[0,-1],'look',['heart'],'Someone drew a rainbow on the ground!');
+ P(23,24,[0,-1],'look',['shell','star'],'I threw a coin in. I wished for another coin.');P(26,22,[-1,0],'look',['heart','dots'],'I could watch this fountain all day.');P(26,12,[0,-1],'look',['star','hey'],'New art is coming to the museum soon. I am waiting right here.');P(12,12,[0,-1],'look',['donut','food'],'The bakery has a guestbook. I wrote something nice. And ate a donut.');P(34,12,[0,-1],'look',['star','laugh'],'They only show the credits. I stay until the end every time.');P(11,13,[-1,0],'look',['dots','zzz'],'The bus is late. The bus is always late.');P(21,27,[0,-1],'chat',['laugh','hey'],'I am waiting for a friend.');P(28,28,[0,-1],'look',['heart'],'Someone drew a rainbow on the ground!');
  P(20,33,[0,-1],'look',['fish','cake2'],'Melon or strawberry? This is serious.');P(13,33,[0,-1],'look',['laugh','heart'],'I am too big for the swing. I checked.');P(15,34,[0,-1],'look',['laugh']);P(39,39,[0,-1],'look',['zzz','heart'],'I like the sound of the water.');P(45,33,[-1,0],'look',['flower','dots']);P(44,27,[0,-1],'look',['hey','star'],'I have the third best score in there. Out of three.');P(11,27,[0,-1],'look',['heart','star'],'If you want to write to Léa, this is her mailbox.');P(5,28,[0,1],'look',['flower','heart'],'The gnomes move when nobody looks.');P(19,18,[1,0],'look',['dots']);P(38,18,[-1,0],'look',['hey']);
  folk=[];[[0,["Hi! Are you here for the museum? It's straight up.","Every ! is something about Léa. The rest is just town.","Lost? There is a map in the menu."]],[1,["Léa's projects are in the workshop, just east of the fountain.","The school is where all her experience is. Take the big road east."]],[9,["I have very short legs, so I walk slowly.","Léa lives west of the fountain. She likes visitors."]]].forEach(([v,say])=>folk.push({v,x:24*T,y:26*T,say,roam:1,path:[],w:200,m:0,sp:.42+R()*.2}));settle(PLACES)}
 // walk straight where nothing is in the way, instead of square by square
