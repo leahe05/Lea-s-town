@@ -18,7 +18,7 @@ const ME = {
       ["Always making something", "A drawing, a game, an app, or a whole town. I'm just as happy with a sketchbook as with a good logic or maths problem."],
       ["Certified cat person", "I have two cats. You're playing as one of them: meet Chopper."],
       ["Favourite game", "I'm obsessed with the Resident Evil series, and nothing beats the original Resident Evil 4."],
-      ["Beaten by my own AI", "I built an AI that plays Goblet Gobblers, a board game. Then I played against it, and it won."],
+      ["Music taste: all over the place", "Pierce the Veil, System of a Down, Daft Punk, Radiohead and Lana Del Rey. No, they don't go together. Yes, I love them all."],
     ],
     // the first column of the serious side. The longer lists are in facts below it
     school: [
@@ -98,6 +98,8 @@ const PROJECTS = [
       ["My part", "I wrote all the code, except the first version of the function that scores a position, which I then reworked. It was a team project, for COMP 424, Artificial Intelligence, at McGill in Fall 2026."],
     ], made: "Python, NumPy, minimax with alpha-beta pruning", links: [] },
 ];
+// My old portfolio. It hides in the workshop: one of the canvases in the corner is not like the others.
+const CLOSET = "https://leahe05.github.io/Lea-s-Closet/";
 // The school. spot: which thing in the classroom it belongs to.
 const EXPERIENCE = [
   { spot: "board", title: "Does repeating something make AI overuse it?", when: "My own study, planned for Winter 2027 with Prof. Joseph Vybihal", short: "My AI memory study",

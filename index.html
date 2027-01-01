@@ -208,6 +208,11 @@ nav #lg{font-size:24px;padding:0 8px;order:0;margin-left:0}.hm nav #lg{margin-le
 #lay #card #x#x{right:6px!important;top:2px!important}
 /* the card with Chopper on phones: his photo is as tall as the facts next to it */
 @media(max-width:700px){#lay #cp{aspect-ratio:auto;height:0;min-height:100%;object-fit:cover;object-position:50% 20%;align-self:stretch}}
+/* her old closet */
+#lay.cl{background:#0b0307e6!important}#lay.cl #card#card{background:#14060b!important;border:0!important;border-image:none!important;box-shadow:0 0 0 2px #5d1220,0 0 70px #a3162c99!important;max-width:430px;padding:30px 32px 26px!important;text-align:center}
+#lay.cl #card#card h2{color:#ffe9dc;text-shadow:0 0 8px #ff2a40,0 0 22px #d3102a;animation:cl 5s infinite}#lay.cl #card#card p{color:#e6c9bf;margin:12px auto 20px}#lay.cl .row{justify-content:center}#lay.cl #card#card .btn.btn{background:#7c1224!important;color:#ffe9dc!important}#lay.cl #card#card .btn.btn:hover,#lay.cl #card#card .btn.btn:focus-visible{background:#b3182f!important}#lay.cl #card#card #st#st{background:none!important;color:#c79c93!important}#lay.cl #card#card #x#x::after{background:#d3324a}
+@keyframes cl{0%,91%,94%,97%,100%{opacity:1}92.5%,95.5%{opacity:.35}}@media(prefers-reduced-motion:reduce){#lay.cl #card#card h2{animation:none}}
+#lay.cl #card#card h2{padding:14px 0 0!important;margin:0!important;text-align:center}
 </style></head><body class="hm">
 <canvas id="c" tabindex="0" aria-label="A small pixel town. Use the arrow keys to walk, or use the menu above to open each place."></canvas>
 <nav aria-label="Menu"><button class="box" id="nm"></button><button class="box" id="menu">Menu</button><button class="box" id="mu"><img src="img/note.png" alt=""></button></nav>
