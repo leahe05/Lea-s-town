@@ -142,12 +142,12 @@ const EXPERIENCE = [
 // The cinema. These roll on the big screen. what, who, address
 const CREDITS = [
   ["A town by", "Léa", ""],
-  ["Starring", "Chopper, Léa's cat, drawn by Léa", ""],
+  ["Starring", "Chopper, Léa's cat", ""],
   ["Town, houses and furniture", "Cozy Town and Cozy Interior by Shubibubi", "https://shubibubi.itch.io/"],
-  ["Townspeople, menu and fish", "Sprout Lands by Cup Nooble", "https://cupnooble.itch.io/"],
+  ["Animals, fish and feelings", "Sprout Lands by Cup Nooble", "https://cupnooble.itch.io/"],
   ["Music", "Apple Cider by Zane Little Music", "https://opengameart.org/content/apple-cider"],
   ["Footsteps", "Minetest Game, CC BY-SA 3.0", "https://github.com/luanti-org/minetest_game"],
-  ["Letters", "Pixelify Sans and Varela Round, Google Fonts", "https://fonts.google.com/"],
+  ["Letters", "Redaction, Atkinson Hyperlegible and Varela Round", "https://fonts.google.com/"],
   ["", "Thank you for visiting!", ""],
 ];
 
