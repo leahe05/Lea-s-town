@@ -150,6 +150,6 @@ const CREDITS = [
 ];
 
 // The guestbook's Firebase project. These two are public, like in every Firebase site: the rules in Firestore protect the notes.
-// New notes stay hidden until you open them in Firestore (collection "notes") and change "shown" to true.
+// Everyone sees a new note right away. To hide one, open it in Firestore (collection "notes") and change "shown" to false, or delete it.
 // Leave project empty to get the notes by email instead.
 const GUESTBOOK = { project: "lea-s-closet", key: "AIzaSyBTvH47oPDu77z9VZhzBU1AATrf3o4dD8k" };
