@@ -39,7 +39,7 @@ const ME = {
     ["AI and data", "Claude API, MediaPipe, OpenCV, scikit-learn, Pandas, NumPy and MySQL."],
     ["Research", "Experimental design, user studies, usability testing, participant coordination and data collection."],
     ["Robotics", "LiDAR, Raspberry Pi, ESP32 and PlatformIO."],
-    ["Web and design", "HTML, HTML Canvas, CSS, FastAPI, Figma, Canva, interface design, Git and Linux."],
+    ["Web and design", "HTML, HTML Canvas, CSS, FastAPI, Firebase, Figma, Canva, interface design, Git and Linux."],
     ["Art", "Procreate and Photoshop."],
   ],
   contact: "I'm looking for research and tech roles in human-computer interaction, human-robot interaction and AI.",
