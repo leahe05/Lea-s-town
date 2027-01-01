@@ -184,6 +184,11 @@ nav #mu{order:1!important}nav #menu{margin-left:auto!important}nav .so{padding:0
 #gr{display:flex;flex-wrap:wrap;gap:22px 20px;align-items:flex-start}#gr button{background:none;border:0;padding:0;text-align:left;font:inherit;color:inherit;cursor:inherit}#gr img{display:block;height:min(29dvh,270px);width:auto;max-width:100%;image-rendering:auto;transition:translate .15s}#gr button:hover img,#gr button:focus-visible img{translate:0 -4px}#gr span{display:block;margin-top:8px;font-weight:700}#gr button:hover span,#gr button:focus-visible span{color:var(--acc)}#gr small{display:block;font-size:14px;color:var(--mute)}
 #card .art img{image-rendering:auto;width:auto;max-width:100%;max-height:calc(100dvh - 190px);margin:0 auto}#card .art .row{flex-wrap:wrap}
 @media(max-width:700px){#gr{gap:20px 14px;align-items:flex-start}#gr button{width:calc(50% - 7px)}#gr img{width:100%;height:auto}#card .art img{max-height:58dvh}}
+@media(max-width:700px){#lay.tb #tabs button:not(#bk){font-size:min(17px,3.9vw)!important}}@media(max-width:900px) and (min-width:701px){#lay.tb #tabs button:not(#bk){font-size:19px!important}}
+@media(max-width:1150px) and (min-width:901px){#lay.tb #tabs{gap:26px!important}#lay.tb #tabs button:not(#bk){font-size:23px!important}#lay.tb #tabs #bk{font-size:18px!important;margin-right:4px!important}#tabs .so{margin-right:60px}}
+@media(max-width:900px) and (min-width:701px){#lay.tb #tabs{gap:14px!important}#lay.tb #tabs #bk{font-size:16px!important;margin-right:0!important}#tabs .so{margin-right:56px}#tabs .so a{width:28px}#tabs .so i{width:20px;height:20px}}
+@media(max-width:800px) and (min-width:701px){#tabs .so{display:none}#lay.tb #tabs #bk{margin-right:56px!important}}
+@media(max-width:900px){#lay.tb #tabs button::before{display:none!important}}
 </style></head><body class="hm">
 <canvas id="c" tabindex="0" aria-label="A small pixel town. Use the arrow keys to walk, or use the menu above to open each place."></canvas>
 <nav aria-label="Menu"><button class="box" id="nm"></button><button class="box" id="menu">Menu</button><button class="box" id="mu"><img src="img/note.png" alt=""></button></nav>
