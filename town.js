@@ -267,7 +267,7 @@ function paws(){const far=Math.hypot(me.x-walk.x,me.y-walk.y);walk.x=me.x;walk.y
 let Z=3,dpr=1,cx=0,cy=0,navH=60;function fit(){navH=document.querySelector('nav')?.getBoundingClientRect().bottom||60;dpr=Math.min(devicePixelRatio||1,3);const w=innerWidth,h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;zoomFor()}
 // rooms fill the screen. The town is zoomed out so you see about 40 squares across, in steps that keep the pixels even, and never further than its edges
 let zoomFix=0;
-function zoomFor(){if(zoomFix)return Z=zoomFix;const w=innerWidth,h=innerHeight,even=(z,f)=>f(z*dpr-1e-6)/dpr;Z=room?Math.max(2,Math.min(6,Math.round(Math.min(w/360,h/232)))):Math.max(even(Math.max(2,Math.min(w/640,h/320)),Math.round),even(Math.max(w/PW,h/PH),Math.ceil))}addEventListener('resize',fit);
+function zoomFor(){if(zoomFix)return Z=zoomFix;const w=innerWidth,h=innerHeight,even=(z,f)=>f(z*dpr-1e-6)/dpr;Z=room?even(Math.max(1.6,Math.min(5,w/480,h/290,room.h>14&&w>700?(h-70)/(room.h*T+8):9)),Math.round):Math.max(even(Math.max(2,Math.min(w/640,h/320)),Math.round),even(Math.max(w/PW,h/PH),Math.ceil))}addEventListener('resize',fit);
 // a one pixel bigger outline of a piece, for the glow
 const RING=new Map,ring=o=>{const k=o.sx+','+o.sy;let c=RING.get(k);if(!c){c=document.createElement('canvas');c.width=o.sw+4;c.height=o.sh+4;const q=c.getContext('2d');for(const[a,b]of[[0,2],[4,2],[2,0],[2,4],[1,1],[3,1],[1,3],[3,3]])q.drawImage(IM[o.im],o.sx,o.sy,o.sw,o.sh,a,b,o.sw,o.sh);q.globalCompositeOperation='source-in';q.fillStyle='#ffe48a';q.fillRect(0,0,c.width,c.height);q.globalCompositeOperation='destination-out';q.drawImage(IM[o.im],o.sx,o.sy,o.sw,o.sh,2,2,o.sw,o.sh);RING.set(k,c)}return c};
 // where the name tags are right now (never two at once)
