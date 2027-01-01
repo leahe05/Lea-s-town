@@ -57,8 +57,8 @@ const ART = [
   { title: "Fluttershy", made: "My Little Pony fan art", note: "", img: "art/fluttershy.webp", say: "She looks up like that because someone said \"free hay\"." },
   { title: "Fluttershy as a human", made: "Work in progress", note: "", img: "art/fluttershy-human.webp", say: "I think I owe her money. I have never met her." },
   { title: "Gwen", made: "League of Legends fan art, work in progress", note: "", img: "art/gwen.webp", say: "Giant scissors, and my hair appointment is at three." },
-  { title: "Leon", made: "Resident Evil fan art", note: "", img: "art/sketch.webp", say: "He looks like he just read the whole group chat." },
-  { title: "Leon in a suit", made: "Resident Evil fan art", note: "", img: "art/sketch-suit.webp", say: "That is a man who was told \"smart casual\" and panicked." },
+  { title: "Leon", made: "Resident Evil fan art", note: "", img: "art/sketch.webp", say: "That's Leon. He is the reader's husband. Yes, you, the one reading this. Congratulations." },
+  { title: "Leon in a suit", made: "Resident Evil fan art", note: "", img: "art/sketch-suit.webp", say: "Leon in his wedding suit. He married the reader. I cried, I caught the bouquet, I ate it." },
 ];
 // The workshop. The first five each get an easel.
 const PROJECTS = [
