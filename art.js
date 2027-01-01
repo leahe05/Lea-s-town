@@ -78,8 +78,6 @@ const PROJECTS = [
       ["My part", "I helped build the web scraping, designed the interface in Figma and built it in HTML, CSS and JavaScript. We tested it on 10+ websites."],
     ], made: "Python, BeautifulSoup, FastAPI, JavaScript, Figma",
     links: [["GitHub", "https://github.com/liabrahami/drip-advisor"]] },
-  { title: "Yelp dataset analysis", text: "A Python pipeline that takes a linked sample of about 150,000 rows from Yelp's open dataset and loads it into MySQL: 1,000 businesses across 5 tables, ready to explore with SQL.", pics: ["pics/yelp.webp"],
-    parts: [], made: "Python, SQL, MySQL", links: [["GitHub", "https://github.com/leahe05/Yelp-SQL"]] },
   { title: "LSAT journal", text: "I'm going to take the LSAT, the law school admission test, so I made my own wrong answer journal for it. Screenshot a question you missed and it types itself out.", pics: ["pics/lsat.webp"], icon: "pics/i_lsat.webp",
     parts: [
       ["The problem", "Keeping a journal of your wrong answers helps you see what you keep getting wrong. But it's tedious: you type out the whole question and its choices by hand, then figure out which question type it is. It takes so long that you stop doing it."],
@@ -87,6 +85,8 @@ const PROJECTS = [
       ["What makes it different", "It's built around the journal, and everything else comes from it. Practice tests are made from the questions you missed, your notes stay hidden until you finish, and stats show which question types you miss the most. A missed question comes back after 1 day, then 3, 7, 14, 30 and 60 days."],
     ], made: "HTML, CSS, JavaScript, Firebase, Tesseract for reading screenshots",
     links: [["Open the app", "https://leahe05.github.io/LSAT-wrong-answer-journal/"], ["GitHub", "https://github.com/leahe05/LSAT-wrong-answer-journal"]] },
+  { title: "Yelp dataset analysis", text: "A Python pipeline that takes a linked sample of about 150,000 rows from Yelp's open dataset and loads it into MySQL: 1,000 businesses across 5 tables, ready to explore with SQL.", pics: ["pics/yelp.webp"],
+    parts: [], made: "Python, SQL, MySQL", links: [["GitHub", "https://github.com/leahe05/Yelp-SQL"]] },
   { title: "Goblet Gobblers AI", text: "An AI that plays Goblet Gobblers, a bit like tic-tac-toe where big pieces can swallow small ones. It never lost a game to any of the course's four bots.", icon: "pics/i_gobblers.webp", pics: ["pics/gobblers1.webp", "pics/gobblers2.webp"], caption: "A real game against the course's alpha-beta bot. Our AI is blue. In the second picture, it has just won with four down the last column.",
     parts: [
       ["The game", "Two players, a 4 by 4 board, and pieces in three sizes. You win with four in a row. A bigger piece can cover a smaller one, and you can move pieces that are already on the board. The catch: lift the wrong piece and you might uncover your opponent's winning line."],
