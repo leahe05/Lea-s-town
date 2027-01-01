@@ -28,8 +28,10 @@ const curve=(P,f)=>{for(let i=0;i<P.length-1;i++){const a=P[Math.max(0,i-1)],b=P
 const near0=(L,x,y)=>{let m=99;for(const[a,b,w]of L){const d=Math.hypot(x-a,y-b)-w;if(d<m)m=d}return m};
 rect(land,-1,-1,MW,MH);rect(rail,0,1,MW-1,2);rect(road,-1,14,MW,17);
 // pavements, the square in the middle, and the paths that lead up to the doors
-rect(stone,-1,12,MW,13);rect(stone,-1,18,MW,18);rect(stone,1,10,7,11);rect(stone,20,10,28,11);rect(stone,45,10,49,11);rect(stone,17,19,30,28);rect(stone,-1,27,MW,28);rect(stone,4,27,6,27);
-for(const[x,y]of[[18,20],[28,20],[18,24],[28,24]])rect(stone,x,y,x+1,y+1,1);
+rect(stone,-1,12,MW,13);rect(stone,-1,18,MW,18);rect(stone,1,10,7,11);rect(stone,20,10,28,11);rect(stone,45,10,49,11);rect(stone,-1,27,MW,28);rect(stone,4,27,6,27);
+// the town square is round: this says how far a spot is from its middle, 1 is the kerb
+const SQ=[24,22.9,5.7,4.5],PITS=[[20,21.15],[28,21.15],[20.15,25.3],[27.85,25.3]],sq01=(x,y)=>Math.hypot((x-SQ[0])/SQ[2],(y-SQ[1])/SQ[3]);for(let y=19;y<28;y++)for(let x=17;x<31;x++)if(sq01(x+.5,y+.5)<1)stone.add(key(x,y));
+const inSQ=k=>{const[x,y]=k.split(',').map(Number);return y>18&&y<27&&x>16&&x<31&&stone.has(k)};
 // the pond in the park
 for(let y=31;y<39;y++)for(let x=30;x<44;x++)if(Math.hypot((x+.5-37)/5.7,(y+.5-34.9)/3.2)<1||Math.hypot((x+.5-33.4)/2.9,(y+.5-36.2)/1.7)<1||Math.hypot((x+.5-40.4)/2.4,(y+.5-33.4)/1.8)<1)water.add(key(x,y));
 for(const k of water)land.delete(k);
@@ -42,12 +44,21 @@ function auto(q,n,s,x,y){const[X,Y]=N[n];for(const[dx,dy]of[[0,0],[1,0],[0,1],[1
 // grass and water: the pack's tiles sit on the corners between four squares, which is what makes the edges round
 const CORN={8:[0,0],12:[1,0],4:[2,0],10:[0,1],15:[1,1],5:[2,1],2:[0,2],3:[1,2],1:[2,2],7:[3,1],11:[4,1],13:[3,2],14:[4,2],9:[3,0],6:[4,0]};
 function soft(q,n,s,skip){const[X,Y]=N[n];for(let y=0;y<=MH;y++)for(let x=0;x<=MW;x++){const C=[[x-1,y-1],[x,y-1],[x-1,y],[x,y]].map(([a,b])=>[Math.max(0,Math.min(MW-1,a)),Math.max(0,Math.min(MH-1,b))]),t=CORN[C.reduce((m,c,i)=>m|(has(s,...c)?1<<i:0),0)];if(t)C.forEach((c,i)=>{if(skip&&skip(key(...c)))return;const a=i&1,b=i>>1;q.drawImage(IM.a,X+t[0]*T+a*8,Y+t[1]*T+b*8,8,8,x*T-8+a*8,y*T-8+b*8,8,8)})}}
+// the round square: paving, a ring of darker stones around the fountain, a light kerb, and leaves that grow over the edge
+function square(q){const x0=17*T,y0=18*T,w=14*T,h=10*T,c=document.createElement('canvas'),k=c.getContext('2d'),[X,Y]=N.sto,R2=(a,b)=>{const v=Math.sin(a*127.1+b*311.7)*43758.5453;return v-Math.floor(v)};c.width=w;c.height=h;for(let y=0;y<h;y+=T)for(let x=0;x<w;x+=T)k.drawImage(IM.a,X+T,Y+T,T,T,x,y,T,T);
+ const d=k.getImageData(0,0,w,h),p=d.data,set=(i,r,g,b)=>{p[i]=r;p[i+1]=g;p[i+2]=b;p[i+3]=255};
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4,wx=x0+x+.5,wy=y0+y+.5,dx=wx/T-SQ[0],dy=wy/T-SQ[1],u=sq01(wx/T,wy/T),an=Math.atan2(dy/SQ[3],dx/SQ[2]),l=Math.hypot(dx,dy)*T,e=u?(u-1)*l/u:-99,f=u?(u-.6)*l/u:-99,lawn=wy>19*T&&wy<27*T;
+  if(e>=0){p[i+3]=0;if(lawn&&e<5){const v=R2(x>>1,y>>1);if(v>e*.17+.12)v>.62?set(i,129,166,66):set(i,110,148,58)}continue}
+  if(e>-4&&lawn){const n=Math.floor((an+Math.PI)/(Math.PI*2)*64),z=(an+Math.PI)/(Math.PI*2)*64-n,v=R2(n,3)*14-7;if(z<.1||e<=-3)set(i,138,121,112);else if(e>-1)set(i,160,143,130);else set(i,208+v,192+v,173+v);continue}
+  const pit=PITS.find(([a,b])=>Math.hypot((wx/T-a)/.88,(wy/T-b)/.58)<1);if(pit){const ex=(wx/T-pit[0])/.88,ey=(wy/T-pit[1])/.58,z=Math.hypot(ex,ey),an2=(Math.atan2(ey,ex)+Math.PI)/(Math.PI*2)*14,v=R2(Math.floor(an2),pit[0]*7+pit[1])*14-7;if(z>.93)set(i,132,116,107);else if(z>.72)an2%1<.14?set(i,138,121,112):set(i,206+v,190+v,171+v);else if(z>.64)set(i,96,124,54);else{const q=R2(x,y);q>.7?set(i,129,166,66):q<.2?set(i,104,141,56):set(i,116,155,61)}continue}
+  if(f>-1&&f<7){const n=Math.floor((an+Math.PI)/(Math.PI*2)*40),z=(an+Math.PI)/(Math.PI*2)*40-n,v=R2(n,9)*16-8;if(f<0||f>6||z<.09)set(i,126,110,103);else set(i,f<1.5?168+v:152+v,f<1.5?151+v:134+v,f<1.5?139+v:124+v)}}
+ k.putImageData(d,0,0);q.drawImage(c,x0,y0)}
 const ground=[];function bake(){const paved=new Set([...stone,...road,...dirt]);for(const f of[0,1]){const c=document.createElement('canvas');c.width=PW;c.height=PH;const q=c.getContext('2d');let s=7;const tufts=[],r=()=>(s=s*16807%2147483647)/2147483647,D=N.dirt,put=(n,x,y,al)=>{const t=N[n];q.globalAlpha=al||1;q.drawImage(IM.a,...t,x*T|0,y*T|0,t[2],t[3]);q.globalAlpha=1};
  for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const k=key(x,y),v=r(),u=r();q.drawImage(IM.a,D[0]+(v*6|0)*T,D[1],T,T,x*T,y*T,T,T);if(v<.22&&grass.has(k)&&!water.has(k)&&!stone.has(k)&&!road.has(k)&&!rail.has(k))tufts.push([x,y,v,u])}
- const paving=k=>stone.has(k)||road.has(k);soft(q,'gr',new Set([...grass,...stone,...road]),paving);for(const k of stone){const[x,y]=k.split(',').map(Number);if(x>=0&&x<MW&&y<MH)auto(q,'sto',paved,x,y)}
+ const edge=new Set([...paved].filter(k=>{const[x,y]=k.split(',').map(Number);return!inSQ(k)||y===19&&sq01(x+.5,19)<1||y===26&&sq01(x+.5,27)<1}));const paving=k=>(stone.has(k)||road.has(k))&&!inSQ(k);soft(q,'gr',new Set([...grass,...stone,...road]),paving);for(const k of stone){const[x,y]=k.split(',').map(Number);if(x>=0&&x<MW&&y<MH&&!inSQ(k))auto(q,'sto',edge,x,y)}square(q);
  for(const[x,y,v,u]of tufts){const t=N['tuf'+(u*5|0)];q.drawImage(IM.a,...t,x*T+2+(u*31%9|0),y*T+3+(v*40|0)%8,t[2],t[3])}soft(q,'wa'+f,water,k=>!water.has(k)&&!grass.has(k));
  for(let x=0;x<MW;x+=2){put('rail',x,1);put('road',x,14)}{const[a,b]=N.road;for(const x of[22,25])for(const d of[0,8])q.drawImage(IM.a,a,b,8,64,x*T+d,14*T,8,64)}put('zebra',23,14);
- put('chalk4',18.5,26.8);put('chalk1',28.5,26.8);
+ put('chalk4',18.5,27.3);put('chalk1',28.5,27.3);
  ground.push(c)}}
 
 /* ---------- things that stand on the ground ---------- */
@@ -81,12 +92,16 @@ function town(){S=[];DOORS.length=SPOTS.length=0;
  const sh=thing('shelter',7*T+8,11*T+2,0);thing('busstop',10*T+12,12*T-3,0);spot('Read the map',sh,townMap);
  for(const x of[2.5,16.8,31.4,40.6,52])foot('lamp',x,14-.1,0);for(const x of[2.5,9.5,15.6,32.5,39.5,47.5])foot('lamp',x,19,0);
  thing('mail',7*T+15,25*T-2,6);
- // the square: the fountain is right in the middle. Each side has the same flower beds, benches and lamps, and only the beds are grass
- const f=thing('fou0',24*T-24,22*T-8,20);f.anim=['fou',4,7];
- for(const m of[-1,1])for(const y of[20,24]){const X=24+m*5;tree('tall_p',X,y+1.55);for(const[n,dx,dy]of[['flo1',-1,.75],['flo4',1,.75],['flo4',-1,1.9],['flo1',1,1.9]])foot(n,X+m*dx,y+dy,0);foot('benchw',24+m*2.45,y+1.5,0);foot('lamp',24+m*2.45,y===20?19.85:27.3,0)}
+ // the square: the fountain in the middle, benches that look at it, and a garden with pink trees and flowers that follows the kerb
+ const f=thing('fou0',24*T-24,22*T-2,20);f.anim=['fou',4,7];
+ for(const m of[-1,1]){const at=(n,dx,y,d=0)=>foot(n,24+m*dx,y,d);at('lamp',3.05,19.7);at('lamp',3.3,27.1)}
+ for(const[x,y]of PITS)tree('tree_p',x,y+.12);
+ // the garden around it, different on each side: only a few trees, and flowers that grow in patches
+ for(const[n,x,y]of[['bush_g',18.6,20.1],['bush_p',19.3,27],['tree_g',30.6,20.5],['bush_d',29.3,26.8],['bush_g',30.9,26.2]])tree(n,x,y);
+ for(const[n,x,y]of[['flo4',17.5,21.1],['flo4',18,21.6],['flo1',17.2,21.9],['flo4',17.6,22.4],['flo1',18.05,22.5],['flo5',17.75,23.1],['flo7',18.5,25.9],['flo7',18.15,26.3],['flo1',17.7,26.8],['flo5',29.5,21],['flo5',30,21.6],['flo7',29.9,22.5],['flo1',30.3,23],['flo7',30.45,22.2],['flo5',30.2,24],['flo4',29.9,24.7],['flo4',30.35,25],['flo1',28.3,27],['flo4',17.9,19.7]])foot(n,x,y,0);
  // front gardens and yards
  fence(1,28+1,8,33,5);[['flo1',30.6],['flo4',31.6],['flo5',32.5]].forEach(([n,y])=>{for(let x=2.6;x<7.6;x+=.9)if(Math.abs(x-5.3)>.6)foot(n,x,y,0)});foot('gnome0',2.6,31.2,0);foot('gnome4',7.1,32.6,0);
- for(const[n,x,y]of[['bush_g',1.3,26.6],['bush_p',10.3,25.6],['tree_g',9.3,22.4],['tree_d',1.2,21.6],['tree_p',15.9,22.2],['tree_d',12.4,21.4],['tree_g',5.4,20.9],['tree_d',31.2,21.6],['bush_p',30.9,26.7],['tree_g',42,22.2],['bush_g',42,26.7],['tree_d',49.8,22.4],['bush_g',49.8,26.7],['tree_p',40.4,20.6],['tall_d',47.6,20.4],['tree_g',36.6,20.2]])tree(n,x,y);
+ for(const[n,x,y]of[['bush_g',1.3,26.6],['bush_p',10.3,25.6],['tree_g',9.3,22.4],['tree_d',1.2,21.6],['tree_g',15.9,22],['tree_d',12.4,21.4],['tree_g',5.4,20.9],['tree_g',42,22.2],['bush_g',42,26.7],['tree_d',49.8,22.4],['bush_g',49.8,26.7],['tree_p',40.4,20.6],['tall_d',47.6,20.4],['tree_g',36.6,20.2]])tree(n,x,y);
  for(const[n,x]of[['hib',10.9],['hib',15.6]])foot(n,x,12,0);
  // behind the houses, along the railway
  for(const[n,x,y]of[['tall_d',10,5.9],['tree_g',11.6,5.3],['tree_d',15.2,5.4],['tall_g',17.2,6.2],['tree_g',18.4,5.2],['tall_d',31,6.4],['tree_p',32.4,5.5],['tall_g',38.2,6.4],['tree_d',36.4,5.4],['tree_g',39.8,5.3],['tall_d',53,6.6],['bush_g',34,5.2],['tree_g',12.8,5]])tree(n,x,y);
