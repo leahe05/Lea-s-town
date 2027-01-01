@@ -139,3 +139,8 @@ const CREDITS = [
   ["Letters", "Pixelify Sans and Varela Round, Google Fonts", "https://fonts.google.com/"],
   ["", "Thank you for visiting!", ""],
 ];
+
+// The guestbook's Firebase project. These two are public, like in every Firebase site: the rules in Firestore protect the notes.
+// New notes stay hidden until you open them in Firestore (collection "notes") and change "shown" to true.
+// Leave project empty to get the notes by email instead.
+const GUESTBOOK = { project: "lea-s-closet", key: "AIzaSyBTvH47oPDu77z9VZhzBU1AATrf3o4dD8k" };
