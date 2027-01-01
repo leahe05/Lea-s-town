@@ -143,7 +143,7 @@ function mkRoom(k){mapPic=mapPic||mapDraw();SEEN.add(k);S=[];SPOTS.length=0;folk
   person('kit',5,8,0,['Arf!','Woof! (It wants to go outside.)','It fell asleep standing up. Impressive.'],1,'dog');
   spot('About me',ds,about,1);}
  if(k==='shop'){room={k,w:18,h:11,wall:4,door:5,places:[]};
-  PROJECTS.slice(0,4).forEach((p,i)=>{const x=16+i*30,e=thing('ez'+(p.icon?0:1),x,46,0),t=shot(p);if(p.icon)S.push({b:e.b+.1,f(){if(!t.m)return;g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(t.m,x+1,e.y+6,12,11);g.imageSmoothingEnabled=false}});spot(p.title,e,()=>entry(p,'Projects',work),1)});
+  PROJECTS.slice(0,5).forEach((p,i)=>{const x=14+i*25,e=thing('ez'+(p.icon?0:1),x,46,0),t=shot(p);if(p.icon)S.push({b:e.b+.1,f(){if(!t.m)return;g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(t.m,x+1,e.y+6,12,11);g.imageSmoothingEnabled=false}});spot(p.title,e,()=>entry(p,'Projects',work),1)});
   thing('paints',134,38,8);thing('lock',181,36,8);thing('cupb',216,38,8);thing('easelh',246,46,0);
   [0,1,4,2,5].forEach((n,i)=>wal('draw'+n,[22,56,100,150,200][i],[20,18,20,16,16][i]));
   const at=thing('atab',26,118,10);thing('astool',30,136,0);thing('astool',54,137,0);const po=thing('pott',196,104,10);thing('pot0',198,99,0,{up:-12});thing('pot2',212,98,0,{up:-12});thing('pot4',262,124,0);const kn=thing('knit',122,112,10);thing('yarn1',118,140,0);thing('yarn2',136,142,0);thing('kz3',228,131,0);thing('kz1',249,134,0);thing('ez0',206,133,0);thing('gnome1',14,146,0);

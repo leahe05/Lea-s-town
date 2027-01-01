@@ -60,7 +60,7 @@ const ART = [
   { title: "", year: "", made: "", note: "", img: "" },
   { title: "", year: "", made: "", note: "", img: "" },
 ];
-// The workshop. The first four each get an easel.
+// The workshop. The first five each get an easel.
 const PROJECTS = [
   { title: "MinimEyes", text: "An AI agent that speaks first, for patients who can only move their eyes.", icon: "pics/i_minimeyes.webp", pics: ["pics/minimeyes.webp", "pics/nurse.webp"], caption: "What the patient sees, and what the nurse sees.",
     parts: [
@@ -78,6 +78,14 @@ const PROJECTS = [
       ["My part", "I helped build the web scraping, designed the interface in Figma and built it in HTML, CSS and JavaScript. We tested it on 10+ websites."],
     ], made: "Python, BeautifulSoup, FastAPI, JavaScript, Figma",
     links: [["GitHub", "https://github.com/liabrahami/drip-advisor"]] },
+  { title: "Goblet Gobblers AI", text: "An AI that plays Goblet Gobblers, a bit like tic-tac-toe where big pieces can swallow small ones. It never lost a game to any of the course's four bots.", icon: "pics/i_gobblers.webp", pics: ["pics/gobblers1.webp", "pics/gobblers2.webp"], caption: "A real game against the course's alpha-beta bot. Our AI is blue. In the second picture, it has just won with four down the last column.",
+    parts: [
+      ["The game", "Two players, a 4 by 4 board, and pieces in three sizes. You win with four in a row. A bigger piece can cover a smaller one, and you can move pieces that are already on the board. The catch: lift the wrong piece and you might uncover your opponent's winning line."],
+      ["How it works", "The AI imagines its moves, the other player's replies, its own replies to those, and so on. There are about 44 moves to choose from each turn, so it can't check everything. It skips the branches a good opponent would never allow, tries the most promising moves first and remembers positions it has already seen. That lets it look about 5 moves ahead in 1.7 seconds, when the limit is 2."],
+      ["The results", "Random and greedy bots: 30 wins out of 30 each.", "The course's MCTS bot: 26 wins and 4 draws.", "The course's alpha-beta bot: 16 wins and 14 draws.", "It also beat us when we played against it."],
+      ["What I learned", "Test every idea, even the ones that sound smart. We tried 15 changes in controlled games and only kept 5. The rest made it slower or worse, or changed nothing."],
+      ["My part", "I built the search, made it faster, and worked on how it scores a position. We were a team of 3, for COMP 424, Artificial Intelligence, at McGill in Fall 2026."],
+    ], made: "Python, NumPy, minimax with alpha-beta pruning", links: [] },
   { title: "Yelp dataset analysis", text: "A Python pipeline that takes a linked sample of about 150,000 rows from Yelp's open dataset and loads it into MySQL: 1,000 businesses across 5 tables, ready to explore with SQL.", pics: ["pics/yelp.webp"],
     parts: [], made: "Python, SQL, MySQL", links: [["GitHub", "https://github.com/leahe05/Yelp-SQL"]] },
   { title: "LSAT journal", text: "I'm going to take the LSAT, the law school admission test, so I made my own wrong answer journal for it. Screenshot a question you missed and it types itself out.", pics: ["pics/lsat.webp"], icon: "pics/i_lsat.webp",
