@@ -98,7 +98,7 @@ const PROJECTS = [
       ["My part", "I wrote all the code, except the first version of the function that scores a position, which I then reworked. It was a team project, for COMP 424, Artificial Intelligence, at McGill in Fall 2026."],
     ], made: "Python, NumPy, minimax with alpha-beta pruning", links: [] },
 ];
-// My old portfolio. It hides in the workshop: one of the canvases in the corner is not like the others.
+// My first portfolio, which I don't use anymore. It hides in the workshop: one of the canvases in the corner is not like the others.
 const CLOSET = "https://leahe05.github.io/Lea-s-Closet/";
 // The school. spot: which thing in the classroom it belongs to.
 const EXPERIENCE = [
