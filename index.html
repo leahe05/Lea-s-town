@@ -213,6 +213,14 @@ nav #lg{font-size:24px;padding:0 8px;order:0;margin-left:0}.hm nav #lg{margin-le
 #lay.cl #card#card h2{color:#ffe9dc;text-shadow:0 0 8px #ff2a40,0 0 22px #d3102a;animation:cl 5s infinite}#lay.cl #card#card p{color:#e6c9bf;margin:12px auto 20px}#lay.cl .row{justify-content:center}#lay.cl #card#card .btn.btn{background:#7c1224!important;color:#ffe9dc!important}#lay.cl #card#card .btn.btn:hover,#lay.cl #card#card .btn.btn:focus-visible{background:#b3182f!important}#lay.cl #card#card #st#st{background:none!important;color:#c79c93!important}#lay.cl #card#card #x#x::after{background:#d3324a}
 @keyframes cl{0%,91%,94%,97%,100%{opacity:1}92.5%,95.5%{opacity:.35}}@media(prefers-reduced-motion:reduce){#lay.cl #card#card h2{animation:none}}
 #lay.cl #card#card h2{padding:14px 0 0!important;margin:0!important;text-align:center}
+
+/* her CV: a little page that hangs on the corner of Chopper's photo */
+#lay #cw{position:relative;width:max-content}#lay #card #cw,#lay #card #cv{max-width:none}
+#lay #card #cv{position:absolute;right:-16px;bottom:-6px;width:72px;height:88px;background:url(img/cv.png) 0 0/72px 176px no-repeat;image-rendering:pixelated;color:#a83f2f;text-decoration:none;cursor:pointer;text-align:center}
+#lay #cv b{position:absolute;left:8px;top:10px;font:400 26px/1 "Redaction 35",Georgia,serif}#lay #cv span{position:absolute;left:0;width:68px;top:65px;font-size:12px;font-weight:700;line-height:1;color:#fff6e6}
+#lay #card #cv:hover,#lay #card #cv:focus-visible{background-position:0 -88px;transform:translateY(-4px)}#lay #card #cv:active{transform:none}
+html[lang=fr] #lay #cv span{font-size:11px;letter-spacing:-.2px}
+@media(max-width:700px){#lay #cw{width:auto;align-self:stretch}#lay #cw #cp{position:absolute;inset:0;width:100%;height:100%;min-height:0;box-sizing:border-box}#lay #card #cv{right:-3px;bottom:-9px}}
 </style></head><body class="hm">
 <canvas id="c" tabindex="0" aria-label="A small pixel town. Use the arrow keys to walk, or use the menu above to open each place."></canvas>
 <nav aria-label="Menu"><button class="box" id="nm"></button><button class="box" id="menu">Menu</button><button class="box" id="mu"><img src="img/note.png" alt=""></button></nav>

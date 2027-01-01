@@ -154,6 +154,9 @@ const CREDITS = [
   ["", "Thank you for visiting!", ""],
 ];
 
+// Your CV, for the little page on Chopper's photo in About me. To update it, replace the file. Leave "" to take the page away.
+const CV = "cv/Lea_He_CV.pdf";
+
 // The guestbook's Firebase project. These two are public, like in every Firebase site: the rules in Firestore protect the notes.
 // Everyone sees a new note right away. To hide one, open it in Firestore (collection "notes") and change "shown" to false, or delete it.
 // Leave project empty to get the notes by email instead.
