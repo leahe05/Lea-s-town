@@ -201,11 +201,18 @@ nav #mu{order:1!important}nav #menu{margin-left:auto!important}nav .so{padding:0
 @media(max-width:900px){#lay.tb #tabs button::before{display:none!important}}
 .p2 .log{display:flex;flex-wrap:wrap;gap:16px 52px}.sg{min-width:0}#card .sg h3{margin:0 0 8px}.sg ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px 6px}.sg li{width:92px;display:grid;justify-items:center;align-content:start;gap:6px;text-align:center;font-size:14px;line-height:1.2}.sg i{width:48px;height:48px;background:url(img/skills.png) calc(var(--k)*-48px) 0/auto 48px no-repeat;image-rendering:pixelated}#card .sg .us{margin:8px 0 0;font-size:14.5px;line-height:1.35}
 @media(max-width:700px){.p2 .log{gap:20px}.sg{width:100%}.sg li{width:calc(25% - 5px);font-size:12.5px}}
+/* pages only go up and down, never sideways */
+html,body{overflow-x:clip;overscroll-behavior:none}#lay{overflow-x:hidden;overscroll-behavior:contain}#lay #card,#lay .en,#lay .ls,#lay #bw,#lay #gbody{overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y}#lay #card *{max-width:100%}#lay #card #tm *{max-width:none}#lay #card .en,#lay #card p,#lay #card dd,#lay #card li,#lay #card a{overflow-wrap:break-word}
+nav #lg{font-size:24px;padding:0 8px;order:0;margin-left:0}.hm nav #lg{margin-left:auto;order:0}.hm nav #mu{margin-left:0!important}@media(max-width:700px){nav #lg{font-size:21px;padding:0 4px}nav{gap:4px}}@media(max-width:350px){nav #menu{font-size:21px;padding:0 3px}nav .so a{width:34px}}
+/* the close button stays inside the page */
+#lay #card #x#x{right:6px!important;top:2px!important}
+/* the card with Chopper on phones: his photo is as tall as the facts next to it */
+@media(max-width:700px){#lay #cp{aspect-ratio:auto;height:0;min-height:100%;object-fit:cover;object-position:50% 20%;align-self:stretch}}
 </style></head><body class="hm">
 <canvas id="c" tabindex="0" aria-label="A small pixel town. Use the arrow keys to walk, or use the menu above to open each place."></canvas>
 <nav aria-label="Menu"><button class="box" id="nm"></button><button class="box" id="menu">Menu</button><button class="box" id="mu"><img src="img/note.png" alt=""></button></nav>
 <div id="tip" class="box px none" role="status"><i id="face"></i><span id="tt"></span></div>
 <div id="home" class="on"><h1><canvas id="hc" role="img" aria-label="Town"></canvas></h1><div id="hb"></div><button id="cr">Credits</button></div>
 <div id="lay" role="dialog" aria-modal="true"><div id="wrap"><div id="tabs" role="tablist"></div><div id="pan"><div id="card" class="box"></div><button id="q" class="px" aria-label="Close the menu">×</button></div></div></div>
-<script src="art.js"></script><script src="town.js"></script>
+<script src="art.js"></script><script src="fr.js"></script><script src="town.js"></script>
 </body></html>

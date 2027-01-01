@@ -18,7 +18,7 @@ const ME = {
       ["Always making something", "A drawing, a game, an app, or a whole town. I'm just as happy with a sketchbook as with a good logic or maths problem."],
       ["Certified cat person", "I have two cats. You're playing as one of them: meet Chopper."],
       ["Favourite game", "I'm obsessed with the Resident Evil series, and nothing beats the original Resident Evil 4."],
-      ["Always up for a trip", "I've lived on three continents and travelled to a lot more places."],
+      ["Married to Leon Kennedy", "Not legally, but the whole town knows about it. His portraits are in the museum."],
     ],
     // the first column of the serious side. The longer lists are in facts below it
     school: [
@@ -39,7 +39,7 @@ const ME = {
     ["AI and data", "Claude API, MediaPipe, OpenCV, scikit-learn, Pandas, NumPy and MySQL."],
     ["Research", "Experimental design, user studies, usability testing, participant coordination and data collection."],
     ["Robotics", "LiDAR, Raspberry Pi, ESP32 and PlatformIO."],
-    ["Web and design", "HTML, CSS, FastAPI, Figma, Canva, interface design, Git and Linux."],
+    ["Web and design", "HTML, CSS, HTML Canvas, FastAPI, Figma, Canva, interface design, Git and Linux."],
     ["Art", "Procreate and Photoshop."],
   ],
   contact: "I'm looking for research and tech roles in human-computer interaction, human-robot interaction and AI.",

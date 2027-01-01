@@ -6,7 +6,7 @@ Made with plain HTML, CSS and JavaScript on a canvas, without a framework.
 
 ## Run it
 
-Open `index.html` in a browser. All the text, projects and links are in `art.js`.
+Open `index.html` in a browser. All the text, projects and links are in `art.js`, and the French version is in `fr.js`.
 
 ## Credits
 
