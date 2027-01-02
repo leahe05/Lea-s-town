@@ -220,6 +220,17 @@ nav #lg{font-size:24px;padding:0 8px;order:0;margin-left:0}.hm nav #lg{margin-le
 #lay #cv b{position:absolute;left:6px;top:8px;font:400 20px/1 "Redaction 35",Georgia,serif}
 #lay #card #cv:hover,#lay #card #cv:focus-visible{background-position:0 -70px;transform:translateY(-4px)}#lay #card #cv:active{transform:none}
 @media(max-width:700px){#lay #cw{width:auto;align-self:stretch}#lay #cw #cp{position:absolute;inset:0;width:100%;height:100%;min-height:0;box-sizing:border-box}#lay #card #cv{right:-3px;bottom:-9px}}
+
+/* the cross sits in the corner of the page with the scroll bar right under it, and Title screen is at the bottom left */
+@media(min-width:701px){
+#lay.tb #wrap #q{top:4px!important;right:4px!important;z-index:5}#lay.tb #wrap #q::after{background:#8c3226!important}#lay.tb #wrap #q:hover::after{background:#c9533f!important}
+#lay.tb #wrap #card{margin-right:20px;padding-right:12px}#lay.tb #wrap #card:has(.bk){padding-right:0;margin-right:0}
+#lay.tb #wrap #card::-webkit-scrollbar-track{margin-top:42px}#lay.tb #wrap .en::-webkit-scrollbar-track{margin-top:28px}
+#lay.tb{overflow:hidden}#lay.tb #wrap #tm{max-width:min(680px,(100dvh - 276px)*1.286)}#lay.tb #wrap{padding-bottom:42px;box-sizing:border-box}#lay.tb #wrap #tabs{position:static}
+#lay.tb #wrap #tabs #bk{position:absolute;left:24px;bottom:4px;margin:0!important;font-size:20px!important;opacity:1;color:#fffaf0;text-shadow:0 1px 0 #6b2f26,0 0 6px #5a2822}
+#lay.tb #wrap #tabs .so{display:flex;margin-left:auto;margin-right:0!important}
+}
+@supports not selector(::-webkit-scrollbar){@media(min-width:701px){#lay.tb #wrap #q{right:26px!important}}}
 </style></head><body class="hm">
 <canvas id="c" tabindex="0" aria-label="A small pixel town. Use the arrow keys to walk, or use the menu above to open each place."></canvas>
 <nav aria-label="Menu"><button class="box" id="nm"></button><button class="box" id="menu">Menu</button><button class="box" id="mu"><img src="img/note.png" alt=""></button></nav>
