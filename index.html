@@ -231,6 +231,21 @@ nav #lg{font-size:24px;padding:0 8px;order:0;margin-left:0}.hm nav #lg{margin-le
 #lay.tb #wrap #tabs .so{display:flex;margin-left:auto;margin-right:0!important}
 }
 @supports not selector(::-webkit-scrollbar){@media(min-width:701px){#lay.tb #wrap #q{right:26px!important}}}
+
+/* pages opened in the buildings: same cross as the menu, no box around it, and the scroll bar starts under it */
+#lay #card.box #x#x{outline:0!important}#lay #card.box #x#x:focus-visible::after{background:#8c3226;scale:1.15}
+@media(min-width:701px){
+#lay:not(.tb) #card#card:has(.bk) #x#x{right:0!important;top:6px!important}
+#lay:not(.tb) #card .en::-webkit-scrollbar-track{margin-top:36px}
+#lay:not(.tb) #card#card:has(.cs){padding-right:52px!important}
+}
+@media(max-width:700px){
+#lay:not(.tb) #card .ls{padding-right:48px}
+#lay:not(.tb) #card#card:has(.art){padding-top:46px!important}#lay:not(.tb) #card#card:has(.cs) #x#x::before{content:"";position:absolute;inset:8px;background:#fdf6e1}
+}
+/* About me can scroll, so its cross stays in the corner */
+#lay:not(.tb) #card#card:has(.cs) #x#x{position:sticky!important;float:right;top:0!important;right:auto!important;margin:-4px -6px -41px 0;z-index:6}
+@media(min-width:701px){#lay:not(.tb) #card#card:has(.cs) #x#x{margin-right:-40px}}
 </style></head><body class="hm">
 <canvas id="c" tabindex="0" aria-label="A small pixel town. Use the arrow keys to walk, or use the menu above to open each place."></canvas>
 <nav aria-label="Menu"><button class="box" id="nm"></button><button class="box" id="menu">Menu</button><button class="box" id="mu"><img src="img/note.png" alt=""></button></nav>

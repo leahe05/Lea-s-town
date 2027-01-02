@@ -148,6 +148,7 @@ const CREDITS = [
   ["Town, houses and furniture", "Cozy Town and Cozy Interior by Shubibubi", "https://shubibubi.itch.io/"],
   ["Animals, fish and feelings", "Sprout Lands by Cup Nooble", "https://cupnooble.itch.io/"],
   ["Music", "Etirwer by Kistol", "https://opengameart.org/comment/25040"],
+  ["Music box", "It's not Undertale by PaulinusDavis", "https://opengameart.org/node/126759"],
   ["Footsteps", "Minetest Game, CC BY-SA 3.0", "https://github.com/luanti-org/minetest_game"],
   ["Skill logos", "Devicon and Simple Icons", "https://devicon.dev/"],
   ["Letters", "Redaction, Atkinson Hyperlegible and Varela Round", "https://fonts.google.com/"],
